@@ -1,0 +1,49 @@
+CREATE TABLE Students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    age INTEGER,
+    city TEXT DEFAULT 'Unknown',
+    marks INTEGER
+);
+-- Full row insert
+INSERT INTO Students (id, name, age, city, marks) 
+VALUES (1, 'Arun', 20, 'Chennai', 85);
+
+-- Insert with NULL
+INSERT INTO Students (id, name, age, city, marks) 
+VALUES (2, 'Priya', NULL, 'Coimbatore', 90);
+
+-- Insert with default value (skip city)
+INSERT INTO Students (id, name, age, marks) 
+VALUES (3, 'Karthik', 21, 75);
+
+-- Partial insert
+INSERT INTO Students (id, name) 
+VALUES (4, 'Meena');
+
+-- Update single row
+UPDATE Students 
+SET age = 22 
+WHERE id = 2;
+
+-- Update multiple rows
+UPDATE Students 
+SET marks = 100 
+WHERE marks IS NULL;
+
+-- Delete a single record
+DELETE FROM Students 
+WHERE id = 4;
+
+-- Delete all records with NULL age
+DELETE FROM Students 
+WHERE age IS NULL;
+
+-- Select students with NULL age
+SELECT * FROM Students 
+WHERE age IS NULL;
+
+-- Replace NULL values while displaying
+SELECT id, name, IFNULL(age, 0) AS age, city, marks FROM Students;
+
+
